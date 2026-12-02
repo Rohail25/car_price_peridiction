@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #070c10;
+  --color-ink: #0b1218;
+  --color-midnight: #101827;
+  --color-petrol: #123c43;
+  --color-petrol-2: #174a52;
+  --color-emerald: #4f8a78;
+  --color-champagne: #d8b982;
+  --color-champagne-soft: #e8d5ae;
+  --color-ivory: #f5f1e8;
+  --color-charcoal: #252b31;
+  --color-mist: #8a9299;
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-sora);
+  --font-serif: var(--font-instrument);
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-ivory) 10%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01" on, "cv11" on;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-midnight);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  select option {
+    background-color: #101827;
+    color: #f5f1e8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1218;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #253138;
+    border-radius: 999px;
+    border: 2px solid #0b1218;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4f8a78;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-champagne);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-champagne));
+  }
+
+  .surface {
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--color-petrol) 34%, transparent),
+        color-mix(in oklab, var(--color-midnight) 76%, transparent) 44%,
+        color-mix(in oklab, var(--color-ink) 94%, transparent)
+      );
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 9%, transparent);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, var(--color-ivory) 6%, transparent) inset,
+      0 24px 80px -32px rgba(0, 0, 0, 0.9);
+  }
+
+  .surface-soft {
+    background: color-mix(in oklab, var(--color-midnight) 62%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 8%, transparent);
+    box-shadow: 0 18px 50px -34px rgba(0, 0, 0, 0.8);
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-ivory) 4%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-ivory) 4%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 72px 72px;
+  }
+
+  .text-gradient-champagne {
+    background: linear-gradient(
+      110deg,
+      var(--color-champagne-soft) 0%,
+      var(--color-champagne) 42%,
+      #b18f5b 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-champagne) 40%, transparent),
+      transparent
+    );
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@utility animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@utility animate-scan {
+  animation: scan 3.2s ease-in-out infinite;
+}
+
+@utility animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 138, 120, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(79, 138, 120, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 138, 120, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #101827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    background: #ffffff !important;
+    color: #101827 !important;
+    border: 1px solid #d6d3cb !important;
+    box-shadow: none !important;
+  }
+
+  .print-area * {
+    color: #101827 !important;
+    border-color: #d6d3cb !important;
+  }
+
+  .print-area .text-champagne {
+    color: #8a6d3b !important;
+  }
+}
